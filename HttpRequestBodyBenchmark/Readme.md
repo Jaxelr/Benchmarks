@@ -4,19 +4,19 @@ Measuring whats the best way to read the request body as a huge chunk of bytes
 
 ```
 
-BenchmarkDotNet v0.15.8, Windows 11 (10.0.26300.9711)
+BenchmarkDotNet v0.15.8, Windows 11 (10.0.26300.9818)
 Snapdragon X 12-core X1E80100 3.40 GHz (Max: 3.42GHz), 1 CPU, 12 logical and 12 physical cores
-.NET SDK 10.0.402
-  [Host]  : .NET 10.0.13 (10.0.13, 10.0.1326.50504), Arm64 RyuJIT armv8.0-a
-  LongRun : .NET 10.0.13 (10.0.13, 10.0.1326.50504), Arm64 RyuJIT armv8.0-a
+.NET SDK 10.0.403
+  [Host]  : .NET 10.0.14 (10.0.14, 10.0.1426.52326), Arm64 RyuJIT armv8.0-a
+  LongRun : .NET 10.0.14 (10.0.14, 10.0.1426.52326), Arm64 RyuJIT armv8.0-a
 
 Job=LongRun  IterationCount=100  LaunchCount=3  
 WarmupCount=15  
 
 ```
-| Method                     | Mean      | Error    | StdDev   | StdErr   | Min       | Max       | Op/s         | Gen0   | Allocated |
-|--------------------------- |----------:|---------:|---------:|---------:|----------:|----------:|-------------:|-------:|----------:|
-| GetRequestBodyCopy         |  25.32 ns | 0.616 ns | 3.106 ns | 0.185 ns |  19.81 ns |  31.61 ns | 39,502,234.8 | 0.0325 |     136 B |
-| GetRequestBodyRent         |  27.52 ns | 0.188 ns | 0.963 ns | 0.057 ns |  25.48 ns |  30.56 ns | 36,330,857.3 | 0.0325 |     136 B |
-| RunMultipleThreadsBodyCopy | 156.04 ns | 0.565 ns | 2.772 ns | 0.170 ns | 149.99 ns | 166.10 ns |  6,408,569.7 | 0.1471 |     616 B |
-| RunMultipleThreadsBodyRent | 181.00 ns | 0.527 ns | 2.694 ns | 0.158 ns | 174.97 ns | 193.78 ns |  5,525,001.9 | 0.1471 |     616 B |
+| Method                     | Mean      | Error    | StdDev    | StdErr   | Min       | Max       | Op/s         | Gen0   | Allocated |
+|--------------------------- |----------:|---------:|----------:|---------:|----------:|----------:|-------------:|-------:|----------:|
+| GetRequestBodyCopy         |  25.76 ns | 0.211 ns |  1.049 ns | 0.063 ns |  23.16 ns |  29.46 ns | 38,818,414.5 | 0.0325 |     136 B |
+| GetRequestBodyRent         |  30.59 ns | 0.143 ns |  0.740 ns | 0.043 ns |  28.58 ns |  33.60 ns | 32,685,543.8 | 0.0325 |     136 B |
+| RunMultipleThreadsBodyCopy | 168.02 ns | 1.718 ns |  8.879 ns | 0.517 ns | 151.53 ns | 200.49 ns |  5,951,830.7 | 0.1471 |     616 B |
+| RunMultipleThreadsBodyRent | 207.58 ns | 6.070 ns | 31.039 ns | 1.826 ns | 175.10 ns | 264.18 ns |  4,817,394.0 | 0.1471 |     616 B |
