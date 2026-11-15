@@ -15,7 +15,7 @@ jobs:
     - name: Setup .NET
       uses: actions/setup-dotnet@v5
       with:
-        dotnet-version: 10.x.x
+        dotnet-version: 11.0.x
     - name: Build Reason
       run: echo ${{github.ref}} and ${{github.event_name}}
     - name: Install dependencies
