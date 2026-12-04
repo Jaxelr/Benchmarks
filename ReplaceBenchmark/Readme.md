@@ -4,24 +4,24 @@ This is a benchmark test using the different replace methods for a string.
 
 ```
 
-BenchmarkDotNet v0.15.8, Windows 11 (10.0.26300.9711)
+BenchmarkDotNet v0.15.8, Windows 11 (10.0.26300.10075)
 Snapdragon X 12-core X1E80100 3.40 GHz (Max: 3.42GHz), 1 CPU, 12 logical and 12 physical cores
-.NET SDK 10.0.403
-  [Host]   : .NET 10.0.14 (10.0.14, 10.0.1426.52326), Arm64 RyuJIT armv8.0-a
-  ShortRun : .NET 10.0.14 (10.0.14, 10.0.1426.52326), Arm64 RyuJIT armv8.0-a
+.NET SDK 10.0.404
+  [Host]   : .NET 10.0.15 (10.0.15, 10.0.1526.53008), Arm64 RyuJIT armv8.0-a
+  ShortRun : .NET 10.0.15 (10.0.15, 10.0.1526.53008), Arm64 RyuJIT armv8.0-a
 
 Job=ShortRun  IterationCount=3  LaunchCount=1
 WarmupCount=3
 
 ```
-| Method               | value                | Mean         | Error      | StdDev    | StdErr    | Min          | Max          | Op/s         | Gen0   | Allocated |
-|--------------------- |--------------------- |-------------:|-----------:|----------:|----------:|-------------:|-------------:|-------------:|-------:|----------:|
-| ReplaceString        | Rando(...)tween [39] |     60.68 ns |   5.235 ns |  0.287 ns |  0.166 ns |     60.40 ns |     60.98 ns | 16,479,677.6 | 0.0229 |      96 B |
-| ReplaceStringBuilder | Rando(...)tween [39] |    105.38 ns |  35.876 ns |  1.966 ns |  1.135 ns |    104.12 ns |    107.65 ns |  9,489,516.5 | 0.0592 |     248 B |
-| ReplaceRegexBuilder  | Rando(...)tween [39] |    106.03 ns |  36.655 ns |  2.009 ns |  1.160 ns |    103.84 ns |    107.80 ns |  9,431,617.2 |      - |         - |
-| ReplaceRegexBuilder  | ****(...)**** [500]  |    114.46 ns |   1.319 ns |  0.072 ns |  0.042 ns |    114.42 ns |    114.55 ns |  8,736,504.3 |      - |         - |
-| ReplaceRegexBuilder  | ****(...)**** [1000] |    147.23 ns |  75.144 ns |  4.119 ns |  2.378 ns |    144.24 ns |    151.93 ns |  6,791,878.6 |      - |         - |
-| ReplaceString        | ****(...)**** [500]  |  4,863.44 ns | 453.852 ns | 24.877 ns | 14.363 ns |  4,835.32 ns |  4,882.57 ns |    205,615.7 |      - |      24 B |
-| ReplaceStringBuilder | ****(...)**** [500]  |  5,906.18 ns | 149.080 ns |  8.172 ns |  4.718 ns |  5,900.10 ns |  5,915.47 ns |    169,314.3 | 0.2518 |    1072 B |
-| ReplaceString        | ****(...)**** [1000] |  9,798.53 ns | 360.761 ns | 19.775 ns | 11.417 ns |  9,780.07 ns |  9,819.40 ns |    102,056.1 |      - |      24 B |
-| ReplaceStringBuilder | ****(...)**** [1000] | 24,119.09 ns | 598.985 ns | 32.832 ns | 18.956 ns | 24,081.48 ns | 24,142.07 ns |     41,460.9 | 0.4883 |    2072 B |
+| Method               | value                | Mean         | Error        | StdDev    | StdErr    | Min          | Max          | Op/s         | Gen0   | Allocated |
+|--------------------- |--------------------- |-------------:|-------------:|----------:|----------:|-------------:|-------------:|-------------:|-------:|----------:|
+| ReplaceString        | Rando(...)tween [39] |     68.57 ns |     4.942 ns |  0.271 ns |  0.156 ns |     68.27 ns |     68.78 ns | 14,582,614.2 | 0.0229 |      96 B |
+| ReplaceRegexBuilder  | Rando(...)tween [39] |    104.11 ns |    77.816 ns |  4.265 ns |  2.463 ns |    101.43 ns |    109.03 ns |  9,605,265.2 |      - |         - |
+| ReplaceStringBuilder | Rando(...)tween [39] |    118.17 ns |    30.732 ns |  1.685 ns |  0.973 ns |    116.35 ns |    119.68 ns |  8,462,730.2 | 0.0591 |     248 B |
+| ReplaceRegexBuilder  | ****(...)**** [500]  |    138.37 ns |    42.555 ns |  2.333 ns |  1.347 ns |    135.81 ns |    140.38 ns |  7,227,168.3 |      - |         - |
+| ReplaceRegexBuilder  | ****(...)**** [1000] |    178.26 ns |    83.550 ns |  4.580 ns |  2.644 ns |    173.23 ns |    182.18 ns |  5,609,756.9 |      - |         - |
+| ReplaceString        | ****(...)**** [500]  |  5,545.59 ns | 1,191.734 ns | 65.323 ns | 37.714 ns |  5,489.67 ns |  5,617.39 ns |    180,323.3 |      - |      24 B |
+| ReplaceStringBuilder | ****(...)**** [500]  |  6,563.58 ns |   282.132 ns | 15.465 ns |  8.929 ns |  6,547.20 ns |  6,577.93 ns |    152,355.8 | 0.2518 |    1072 B |
+| ReplaceString        | ****(...)**** [1000] | 10,976.90 ns | 1,534.572 ns | 84.115 ns | 48.564 ns | 10,905.71 ns | 11,069.71 ns |     91,100.4 |      - |      24 B |
+| ReplaceStringBuilder | ****(...)**** [1000] | 12,966.38 ns |   887.394 ns | 48.641 ns | 28.083 ns | 12,920.68 ns | 13,017.51 ns |     77,122.6 | 0.4883 |    2072 B |
