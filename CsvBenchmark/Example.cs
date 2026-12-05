@@ -1,6 +1,9 @@
-﻿namespace CsvBenchmark;
+using CsvHelper;
 
-public record Example
+namespace CsvBenchmark;
+
+[CsvRecord]
+public partial record Example
 {
     public int Id { get; set; }
     public string Value { get; set; }
