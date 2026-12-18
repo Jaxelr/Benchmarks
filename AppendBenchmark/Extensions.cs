@@ -1,55 +1,58 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using System.Linq;
 
 namespace AppendBenchmark;
 
 internal static class Extensions
 {
-    public static T[] Append<T>(this T[] array, T item)
+    extension<T>(T[] array)
     {
-        if (array == null)
+        public T[] Append(T item)
         {
-            return new T[] { item };
+            if (array == null)
+            {
+                return [item];
+            }
+
+            var result = new T[array.Length + 1];
+            for (int i = 0; i < array.Length; i++)
+            {
+                result[i] = array[i];
+            }
+
+            result[array.Length] = item;
+            return result;
         }
 
-        var result = new T[array.Length + 1];
-        for (int i = 0; i < array.Length; i++)
+        public T[] AppendCopyTo(T item)
         {
-            result[i] = array[i];
+            if (array == null)
+            {
+                return [item];
+            }
+            var result = new T[array.Length + 1];
+            array.CopyTo(result, 0);
+            result[array.Length] = item;
+            return result;
         }
 
-        result[array.Length] = item;
-        return result;
-    }
-
-    public static T[] AppendCopyTo<T>(this T[] array, T item)
-    {
-        if (array == null)
+        public T[] AppendConcat(T item)
         {
-            return new T[] { item };
+            if (array == null)
+            {
+                return [item];
+            }
+            return [.. array, .. new T[] { item }];
         }
-        var result = new T[array.Length + 1];
-        array.CopyTo(result, 0);
-        result[array.Length] = item;
-        return result;
-    }
 
-    public static T[] AppendConcat<T>(this T[] array, T item)
-    {
-        if (array == null)
+        public T[] AppendToList(T item)
         {
-            return new T[] { item };
-        }
-        return array.Concat(new T[] { item }).ToArray();
-    }
-
-    public static T[] AppendToList<T>(this T[] array, T item)
-    {
-        var list = new List<T>(array)
+            var list = new List<T>(array)
         {
             item
         };
 
-        return list.ToArray();
+            return [.. list];
+        }
     }
 }

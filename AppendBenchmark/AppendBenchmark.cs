@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using System.Linq;
 using BenchmarkDotNet.Attributes;
 using BenchmarkDotNet.Order;
@@ -30,11 +30,11 @@ public class AppendBenchmark
     [ArgumentsSource(nameof(Arrays))]
     public int[] AppendToList(int[] array, int value) => array.AppendToList(value);
 
-    public static IEnumerable<object[]> Arrays()
+    public static IEnumerable<(int[], int)> Arrays()
     {
-        yield return new object[] { Enumerable.Range(0, 1000).ToArray(), 4 };
-        yield return new object[] { Enumerable.Range(0, 1000).ToArray(), 101 };
-        yield return new object[] { Enumerable.Range(0, 10000).ToArray(), 4 };
-        yield return new object[] { Enumerable.Range(0, 10000).ToArray(), 101 };
+        yield return (Enumerable.Range(0, 1000).ToArray(), 4);
+        yield return (Enumerable.Range(0, 1000).ToArray(), 101);
+        yield return (Enumerable.Range(0, 10000).ToArray(), 4);
+        yield return (Enumerable.Range(0, 10000).ToArray(), 101);
     }
 }
