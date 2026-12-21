@@ -4,6 +4,7 @@ using System.IO;
 using BenchmarkDotNet.Attributes;
 using BenchmarkDotNet.Order;
 using CsvHelper;
+using CsvHelper.Configuration;
 
 namespace CsvBenchmark;
 
@@ -24,13 +25,12 @@ public class CsvBenchmark
     {
         using var writer = new StreamWriter(TestFile);
 
-        var config = new CsvWriterOptions
+        var config = new CsvConfiguration(CultureInfo.InvariantCulture)
         {
-            FormatProvider = CultureInfo.InvariantCulture,
             /* This Assures that all strings types are quoted */
-            ShouldQuote = (_, fieldType, _, rowIndex) =>
+            ShouldQuote = args =>
             {
-                if (fieldType == typeof(string) && rowIndex != 0) /* Exclude the header */
+                if (args.FieldType == typeof(string) && args.Row.Row != 1) /* Exclude the header */
                 {
                     return true;
                 }
@@ -39,7 +39,7 @@ public class CsvBenchmark
             }
         };
 
-        using var csv = CsvWriter.Create(writer, config);
+        using var csv = new CsvWriter(writer, config);
 
         csv.WriteRecords(examples);
     }
