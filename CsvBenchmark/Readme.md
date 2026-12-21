@@ -4,11 +4,12 @@ This is a benchmark run displaying how much time it would take to generate a csv
 
 ```
 
-BenchmarkDotNet v0.15.8, Windows 11 (10.0.26300.9974)
-Snapdragon X 12-core X1E80100 3.40 GHz (Max: 3.42GHz), 1 CPU, 12 logical and 12 physical cores
-.NET SDK 10.0.404
-  [Host]   : .NET 10.0.15 (10.0.15, 10.0.1526.53008), Arm64 RyuJIT armv8.0-a
-  ShortRun : .NET 10.0.15 (10.0.15, 10.0.1526.53008), Arm64 RyuJIT armv8.0-a
+BenchmarkDotNet v0.16.0-preview.2, Windows 11 (10.0.26300.10253)
+Snapdragon X 12-core X1E80100 3.40 GHz (Max: 2.98GHz), 1 CPU, 12 logical and 12 physical cores
+Memory: 31.56 GB Total, 13.58 GB Available
+.NET SDK 11.0.101
+  [Host]   : .NET 11.0.1 (11.0.1, 11.0.126.57004), Arm64 RyuJIT armv8.0-a
+  ShortRun : .NET 11.0.1 (11.0.1, 11.0.126.57004), Arm64 RyuJIT armv8.0-a
 
 Job=ShortRun  InvocationCount=1  IterationCount=3  
 LaunchCount=1  UnrollFactor=1  WarmupCount=3  
@@ -16,6 +17,6 @@ LaunchCount=1  UnrollFactor=1  WarmupCount=3
 ```
 | Method      | examples             | Mean         | Error       | StdDev     | StdErr     | Min          | Max          | Op/s    | Gen0        | Gen1      | Gen2      | Allocated  |
 |------------ |--------------------- |-------------:|------------:|-----------:|-----------:|-------------:|-------------:|--------:|------------:|----------:|----------:|-----------:|
-| GenerateCsv | Syste(...)mple] [55] |     18.65 ms |    12.20 ms |   0.669 ms |   0.386 ms |     17.95 ms |     19.29 ms | 53.6330 |   6000.0000 |         - |         - |   24.31 MB |
-| GenerateCsv | Syste(...)mple] [55] |  2,903.28 ms | 2,208.01 ms | 121.028 ms |  69.876 ms |  2,779.77 ms |  3,021.66 ms |  0.3444 | 431000.0000 | 2000.0000 | 1000.0000 | 2388.48 MB |
-| GenerateCsv | Syste(...)mple] [55] | 10,676.09 ms | 8,061.52 ms | 441.879 ms | 255.119 ms | 10,173.18 ms | 11,002.16 ms |  0.0937 | 432000.0000 | 3000.0000 | 1000.0000 |  9545.3 MB |
+| GenerateCsv | Syste(...)mple] [55] |     38.54 ms |    29.36 ms |   1.609 ms |   0.929 ms |     36.86 ms |     40.07 ms | 25.9479 |   6000.0000 |         - |         - |   24.31 MB |
+| GenerateCsv | Syste(...)mple] [55] |  3,534.26 ms | 2,764.14 ms | 151.512 ms |  87.475 ms |  3,359.31 ms |  3,622.81 ms |  0.2829 | 429000.0000 |         - |         - | 2388.47 MB |
+| GenerateCsv | Syste(...)mple] [55] | 12,569.28 ms | 7,729.68 ms | 423.690 ms | 244.618 ms | 12,091.53 ms | 12,899.43 ms |  0.0796 | 432000.0000 | 3000.0000 | 1000.0000 |  9545.3 MB |
