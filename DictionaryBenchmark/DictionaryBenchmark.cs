@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Collections.Immutable;
@@ -33,12 +33,12 @@ public class DictionaryBenchmark
     [IterationSetup]
     public void Setup()
     {
-        var _items = Enumerable
+        var items = Enumerable
             .Range(0, Items)
             .Select(x => new KeyValuePair<int, string>(x, Guid.NewGuid().ToString()))
             .ToArray();
 
-        plainDictionary = new Dictionary<int, string>(_items);
+        plainDictionary = [with(items)];
         readOnlyDictionary = new ReadOnlyDictionary<int, string>(plainDictionary);
         immutableDictionary = plainDictionary.ToImmutableDictionary();
         frozenDictionary = plainDictionary.ToFrozenDictionary();
