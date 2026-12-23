@@ -1,4 +1,4 @@
-﻿using System.Net.Http;
+using System.Net.Http;
 using System.Threading.Tasks;
 using BenchmarkDotNet.Attributes;
 using BenchmarkDotNet.Order;
@@ -17,7 +17,7 @@ public class HttpBenchmark
 {
     private const string GoogleUrl = "http://www.msn.com";
     private const string CustomHeader = "X-Client-Test";
-    private readonly string[] headerValues = new string[] { "Static", "Each", "Factory" };
+    private readonly string[] headerValues = ["Static", "Each", "Factory"];
 
     private readonly HttpClient staticClient = new();
     private readonly IHttpClientFactory httpClientFactory;

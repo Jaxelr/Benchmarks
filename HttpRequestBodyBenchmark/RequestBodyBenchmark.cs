@@ -1,4 +1,4 @@
-﻿using System.Buffers;
+using System.Buffers;
 using System.IO;
 using System;
 using System.Threading.Tasks;
@@ -44,7 +44,7 @@ public class RequestBodyBenchmark
 
         try
         {
-            using var me = new MemoryStream();
+            await using var me = new MemoryStream();
             int read;
 
             while ((read = await httpContext.Request.Body.ReadAsync(buffer)) > 0)

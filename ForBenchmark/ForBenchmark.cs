@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Linq;
 using BenchmarkDotNet.Attributes;
 using BenchmarkDotNet.Order;
@@ -63,7 +63,7 @@ public class ForBenchmark
     public int ForeachWithRangeEnumerator()
     {
         int num = 0;
-        RangeEnumerator enumerator = Extensions.GetEnumerator(new Range(0, Iterations - 1));
+        var enumerator = Extensions.GetEnumerator(new Range(0, Iterations - 1));
         while (enumerator.MoveNext())
         {
             int current = enumerator.Current;

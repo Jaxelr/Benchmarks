@@ -1,4 +1,4 @@
-﻿namespace ForBenchmark;
+namespace ForBenchmark;
 
 public struct RangeEnumerator
 {
@@ -20,5 +20,5 @@ public struct RangeEnumerator
         return curr != to;
     }
 
-    public int Current => curr;
+    public readonly int Current => curr;
 }

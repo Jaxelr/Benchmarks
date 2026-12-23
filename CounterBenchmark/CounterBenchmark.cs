@@ -1,4 +1,4 @@
-﻿using System.Threading;
+using System.Threading;
 using BenchmarkDotNet.Attributes;
 using BenchmarkDotNet.Order;
 
