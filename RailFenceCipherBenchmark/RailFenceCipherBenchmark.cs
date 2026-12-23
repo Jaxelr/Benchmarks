@@ -39,17 +39,17 @@ public class RailFenceBenchmark
     [ArgumentsSource(nameof(OutputStringArrays))]
     public string RailFenceLoopDecode(string value) => cipherLoop.Decode(value);
 
-    public static IEnumerable<object[]> InputStringArrays()
+    public static IEnumerable<string> InputStringArrays()
     {
-        yield return new object[] { new string('*', 500) };
-        yield return new object[] { new string('*', 1000) };
-        yield return new object[] { "Random*String*With*Asterisks*In*Between" };
+        yield return new string('*', 500);
+        yield return new string('*', 1000);
+        yield return "Random*String*With*Asterisks*In*Between";
     }
 
-    public static IEnumerable<object[]> OutputStringArrays()
+    public static IEnumerable<string> OutputStringArrays()
     {
-        yield return new object[] { new string('*', 500) };
-        yield return new object[] { new string('*', 1000) };
-        yield return new object[] { "Rotgtsi*BeadmSrn*ihAtrssI*ewen*iW*ekntn" };
+        yield return new string('*', 500);
+        yield return new string('*', 1000);
+        yield return "Rotgtsi*BeadmSrn*ihAtrssI*ewen*iW*ekntn";
     }
 }
