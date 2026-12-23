@@ -32,10 +32,10 @@ public class ReplaceBenchmark
     [ArgumentsSource(nameof(Arrays))]
     public string ReplaceRegexBuilder(string value) => Regex.Replace(value, ".*", string.Empty);
 
-    public static IEnumerable<object[]> Arrays()
+    public static IEnumerable<string> Arrays()
     {
-        yield return new object[] { new string('*', 500) };
-        yield return new object[] { new string('*', 1000) };
-        yield return new object[] { "Random*String*With*Asterisks*In*Between" };
+        yield return new string('*', 500);
+        yield return new string('*', 1000);
+        yield return "Random*String*With*Asterisks*In*Between";
     }
 }
