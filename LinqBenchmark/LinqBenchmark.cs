@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using System.Linq;
 using BenchmarkDotNet.Attributes;
 using BenchmarkDotNet.Order;
@@ -20,9 +20,9 @@ public class LinqBenchmark
 
     [ArgumentsSource(nameof(InputData))]
     [Benchmark]
+#pragma warning disable CA1827 // Do not use Count() or LongCount() when Any() can be used
     public bool CountUsage(IEnumerable<int> list, int value) => list.Count(m => m == value) > 0;
-
-#pragma warning restore CA1827 //
+#pragma warning restore CA1827 // Do not use Count() or LongCount() when Any() can be used
 
     [ArgumentsSource(nameof(InputData))]
     [Benchmark]
@@ -34,21 +34,18 @@ public class LinqBenchmark
 
     [ArgumentsSource(nameof(InputData))]
     [Benchmark]
-    public List<int> WhereUsage(IEnumerable<int> list, int value) => list.Where(m => m == value).ToList();
+    public List<int> WhereUsage(IEnumerable<int> list, int value) => [.. list.Where(m => m == value)];
 
     public List<string> ConvertAll() => Data.ConvertAll(m => m.Name);
 
-#pragma warning disable RCS1077 // We want to measure ConvertAll versus Select
-
     public List<string> Select() => Data.Select(m => m.Name).ToList();
 
-#pragma warning restore RCS1077 //
 
-    public static IEnumerable<object[]> InputData()
+    public static IEnumerable<(IEnumerable<int>, int)> InputData()
     {
-        yield return new object[] { Enumerable.Range(0, 1000), 100 };
-        yield return new object[] { Enumerable.Range(0, 10000), 1000 };
-        yield return new object[] { Enumerable.Range(0, 100000), 10000 };
+        yield return (Enumerable.Range(0, 1000), 100);
+        yield return (Enumerable.Range(0, 10000), 1000);
+        yield return (Enumerable.Range(0, 100000), 10000);
     }
 
     public List<SampleData> Data = new()
