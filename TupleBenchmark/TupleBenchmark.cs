@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using BenchmarkDotNet.Attributes;
 using BenchmarkDotNet.Order;
@@ -26,9 +26,9 @@ public class TupleBenchmark
     [ArgumentsSource(nameof(InputData))]
     public ValueTuple<int, string> ValueTuple(int item1, string item2) => (item1, item2);
 
-    public static IEnumerable<object[]> InputData()
+    public static IEnumerable<(int, string)> InputData()
     {
-        yield return new object[] { 4, "Random Text" };
-        yield return new object[] { 101, new string('X', 20) };
+        yield return (4, "Random Text");
+        yield return (101, new string('X', 20));
     }
 }
