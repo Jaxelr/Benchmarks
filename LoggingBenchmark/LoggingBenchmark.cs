@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using BenchmarkDotNet.Attributes;
 using BenchmarkDotNet.Order;
 using Microsoft.Extensions.Logging;
@@ -20,10 +20,7 @@ public class LoggingBenchmark
 
     public LoggingBenchmark()
     {
-        var loggerFactory = LoggerFactory.Create(builder =>
-        {
-            builder.AddConsole();
-        });
+        var loggerFactory = LoggerFactory.Create(builder => builder.AddConsole());
 
         logger = loggerFactory.CreateLogger<LoggingBenchmark>();
     }
