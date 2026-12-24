@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using BenchmarkDotNet.Attributes;
@@ -21,8 +21,8 @@ public class ParallelBenchmark
     [Benchmark]
     public void AsParallel() => Pokemons.OrderBy(p => p.Name).AsParallel().ForAll(p => p.Owner = "Aaron");
 
-    public List<Pokemon> Pokemons = new()
-    {
+    public List<Pokemon> Pokemons =
+    [
         new Pokemon("Pikachu", "Electric", "Ash"),
         new Pokemon("Bulbasaur", "Grass", "Ash"),
         new Pokemon("Squirtle", "Water", "Ash"),
@@ -30,5 +30,5 @@ public class ParallelBenchmark
         new Pokemon("Gengar", "Ghost", "Ash"),
         new Pokemon("Snorlax", "Normal", "Ash"),
         new Pokemon("Mew", "Psychic", "Ash"),
-    };
+    ];
 }
