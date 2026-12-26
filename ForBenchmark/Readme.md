@@ -4,28 +4,29 @@ Benchmark for custom loops [as described on this article](https://habr.com/en/po
 
 ```
 
-BenchmarkDotNet v0.15.8, Windows 11 (10.0.26300.9974)
-Snapdragon X 12-core X1E80100 3.40 GHz (Max: 3.42GHz), 1 CPU, 12 logical and 12 physical cores
-.NET SDK 10.0.404
-  [Host]   : .NET 10.0.15 (10.0.15, 10.0.1526.53008), Arm64 RyuJIT armv8.0-a
-  ShortRun : .NET 10.0.15 (10.0.15, 10.0.1526.53008), Arm64 RyuJIT armv8.0-a
+BenchmarkDotNet v0.16.0-preview.2, Windows 11 (10.0.26300.10253)
+Snapdragon X 12-core X1E80100 3.40 GHz (Max: 2.98GHz), 1 CPU, 12 logical and 12 physical cores
+Memory: 31.56 GB Total, 16.55 GB Available
+.NET SDK 11.0.101
+  [Host]   : .NET 11.0.1 (11.0.1, 11.0.126.57004), Arm64 RyuJIT armv8.0-a
+  ShortRun : .NET 11.0.1 (11.0.1, 11.0.126.57004), Arm64 RyuJIT armv8.0-a
 
 Job=ShortRun  IterationCount=3  LaunchCount=1  
 WarmupCount=3  
 
 ```
-| Method                        | Increment | Iterations | Mean       | Error       | StdDev     | StdErr     | Min        | Max        | Op/s      | Ratio | Allocated | Alloc Ratio |
-|------------------------------ |---------- |----------- |-----------:|------------:|-----------:|-----------:|-----------:|-----------:|----------:|------:|----------:|------------:|
-| ForWithCustomIncrement        | 1         | 10000      |   3.063 μs |   1.5457 μs |  0.0847 μs |  0.0489 μs |   3.007 μs |   3.161 μs | 326,435.1 |  0.99 |         - |          NA |
-| ForWithIncrementBy1           | 1         | 10000      |   3.082 μs |   1.8574 μs |  0.1018 μs |  0.0588 μs |   2.992 μs |   3.193 μs | 324,444.3 |  1.00 |         - |          NA |
-| ForeachWithEnumerableRange    | 1         | 10000      |  21.426 μs |   5.5646 μs |  0.3050 μs |  0.1761 μs |  21.241 μs |  21.778 μs |  46,672.9 |  6.96 |      40 B |          NA |
-| ForeachWithYieldReturn        | 1         | 10000      |  22.525 μs |   0.7512 μs |  0.0412 μs |  0.0238 μs |  22.478 μs |  22.553 μs |  44,395.4 |  7.31 |      56 B |          NA |
-| ForeachWithRangeEnumerator    | 1         | 10000      |  26.781 μs |  13.6883 μs |  0.7503 μs |  0.4332 μs |  26.085 μs |  27.575 μs |  37,340.4 |  8.70 |         - |          NA |
-| ForeachWithRangeEnumeratorRaw | 1         | 10000      |  28.613 μs |  12.6596 μs |  0.6939 μs |  0.4006 μs |  28.082 μs |  29.398 μs |  34,948.7 |  9.29 |         - |          NA |
-|                               |           |            |            |             |            |            |            |            |           |       |           |             |
-| ForWithIncrementBy1           | 1         | 100000     |  32.462 μs |  32.7336 μs |  1.7942 μs |  1.0359 μs |  31.079 μs |  34.489 μs |  30,805.7 |  1.00 |         - |          NA |
-| ForWithCustomIncrement        | 1         | 100000     |  32.664 μs |  10.2504 μs |  0.5619 μs |  0.3244 μs |  32.158 μs |  33.268 μs |  30,614.7 |  1.01 |         - |          NA |
-| ForeachWithYieldReturn        | 1         | 100000     | 236.645 μs |  48.7941 μs |  2.6746 μs |  1.5442 μs | 233.559 μs | 238.280 μs |   4,225.7 |  7.30 |      56 B |          NA |
-| ForeachWithEnumerableRange    | 1         | 100000     | 246.238 μs |  59.2556 μs |  3.2480 μs |  1.8752 μs | 242.489 μs | 248.188 μs |   4,061.1 |  7.60 |      40 B |          NA |
-| ForeachWithRangeEnumeratorRaw | 1         | 100000     | 248.087 μs |  26.3455 μs |  1.4441 μs |  0.8337 μs | 246.957 μs | 249.714 μs |   4,030.8 |  7.66 |         - |          NA |
-| ForeachWithRangeEnumerator    | 1         | 100000     | 272.364 μs | 451.3781 μs | 24.7416 μs | 14.2845 μs | 246.991 μs | 296.422 μs |   3,671.6 |  8.41 |         - |          NA |
+| Method                        | Increment | Iterations | Mean       | Error       | StdDev    | StdErr    | Min        | Max        | Op/s      | Ratio | Allocated | Alloc Ratio |
+|------------------------------ |---------- |----------- |-----------:|------------:|----------:|----------:|-----------:|-----------:|----------:|------:|----------:|------------:|
+| ForWithIncrementBy1           | 1         | 10000      |   2.784 μs |   0.9321 μs | 0.0511 μs | 0.0295 μs |   2.750 μs |   2.843 μs | 359,162.2 |  1.00 |         - |          NA |
+| ForWithCustomIncrement        | 1         | 10000      |   2.954 μs |   0.1085 μs | 0.0059 μs | 0.0034 μs |   2.948 μs |   2.960 μs | 338,550.6 |  1.06 |         - |          NA |
+| ForeachWithEnumerableRange    | 1         | 10000      |  19.639 μs |   4.6950 μs | 0.2573 μs | 0.1486 μs |  19.478 μs |  19.936 μs |  50,918.5 |  7.06 |      40 B |          NA |
+| ForeachWithYieldReturn        | 1         | 10000      |  20.896 μs |   7.8225 μs | 0.4288 μs | 0.2476 μs |  20.526 μs |  21.366 μs |  47,854.9 |  7.51 |      56 B |          NA |
+| ForeachWithRangeEnumerator    | 1         | 10000      |  21.530 μs |   9.6930 μs | 0.5313 μs | 0.3067 μs |  21.155 μs |  22.138 μs |  46,445.9 |  7.73 |         - |          NA |
+| ForeachWithRangeEnumeratorRaw | 1         | 10000      |  22.654 μs |  21.0478 μs | 1.1537 μs | 0.6661 μs |  21.489 μs |  23.796 μs |  44,143.1 |  8.14 |         - |          NA |
+|                               |           |            |            |             |           |           |            |            |           |       |           |             |
+| ForWithIncrementBy1           | 1         | 100000     |  25.814 μs |   4.6270 μs | 0.2536 μs | 0.1464 μs |  25.545 μs |  26.049 μs |  38,738.2 |  1.00 |         - |          NA |
+| ForWithCustomIncrement        | 1         | 100000     |  26.447 μs |  13.1521 μs | 0.7209 μs | 0.4162 μs |  25.615 μs |  26.891 μs |  37,812.0 |  1.02 |         - |          NA |
+| ForeachWithEnumerableRange    | 1         | 100000     | 190.474 μs |  73.6410 μs | 4.0365 μs | 2.3305 μs | 186.186 μs | 194.200 μs |   5,250.1 |  7.38 |      40 B |          NA |
+| ForeachWithRangeEnumerator    | 1         | 100000     | 217.762 μs |  23.6827 μs | 1.2981 μs | 0.7495 μs | 216.340 μs | 218.883 μs |   4,592.2 |  8.44 |         - |          NA |
+| ForeachWithYieldReturn        | 1         | 100000     | 225.178 μs | 180.6514 μs | 9.9021 μs | 5.7170 μs | 218.545 μs | 236.560 μs |   4,440.9 |  8.72 |      56 B |          NA |
+| ForeachWithRangeEnumeratorRaw | 1         | 100000     | 242.000 μs |   8.3341 μs | 0.4568 μs | 0.2637 μs | 241.736 μs | 242.527 μs |   4,132.2 |  9.38 |         - |          NA |
